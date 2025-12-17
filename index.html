@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Booking Tiket Gunung Rinjani</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Verdana, sans-serif;
+  background:#e8e1d3;
+  color:#3a352d;
+}
+.hidden{display:none}
+
+/* LOGIN */
+.login{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:url("https://upload.wikimedia.org/wikipedia/commons/3/3e/Mount_Rinjani.jpg") center/cover;
+}
+.login-box{
+  background:rgba(255,255,255,.92);
+  padding:30px;
+  width:320px;
+  text-align:center;
+  border-radius:14px;
+}
+.login-box img{width:90px}
+.login-box input{
+  width:90%;
+  padding:10px;
+  margin:8px 0;
+}
+button{
+  padding:10px 20px;
+  background:#6b705c;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 25px;
+  background:#6b705c;
+  color:white;
+}
+header img{width:50px}
+.logout{background:#a4161a}
+
+/* CARD */
+.container{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  margin:40px;
+}
+.card{
+  background:white;
+  width:300px;
+  border-radius:12px;
+  overflow:hidden;
+  text-align:center;
+}
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+/* INFO */
+.section{
+  background:white;
+  width:75%;
+  margin:30px auto;
+  padding:20px;
+  border-radius:10px;
+}
+.rating span{
+  font-size:30px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="login" id="loginPage">
+  <div class="login-box">
+    <img src="https://upload.wikimedia.org/wikipedia/id/6/6f/Logo_TN_Gunung_Rinjani.png">
+    <h2>Booking Tiket Rinjani</h2>
+    <input id="user" placeholder="Username">
+    <input id="pass" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- HOME PAGE -->
+<div class="hidden" id="homePage">
+
+<header>
+  <img src="https://upload.wikimedia.org/wikipedia/id/6/6f/Logo_TN_Gunung_Rinjani.png">
+  <h2>Booking Tiket Gunung Rinjani</h2>
+  <button class="logout" onclick="logout()">Log Out</button>
+</header>
+
+<div class="container">
+
+  <!-- SEMBALUN -->
+  <div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Mount_Rinjani_Sembalun.jpg">
+    <h3>Rinjani Via Sembalun</h3>
+    <button onclick="sembalun()">Pilih</button>
+  </div>
+
+  <!-- TOREAN -->
+  <div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Torean_Trail_Rinjani.jpg">
+    <h3>Rinjani Via Torean</h3>
+    <button onclick="torean()">Pilih</button>
+  </div>
+
+</div>
+
+<div class="section">
+<h3>Persiapan Sebelum Pendakian</h3>
+<ul>
+<li>Kondisi fisik dan mental prima</li>
+<li>Peralatan pendakian lengkap</li>
+<li>Logistik & air mencukupi</li>
+<li>Patuhi aturan TN Gunung Rinjani</li>
+</ul>
+</div>
+
+<div class="section rating">
+<h3>Rating Website</h3>
+<span onclick="rate(1)">⭐</span>
+<span onclick="rate(2)">⭐</span>
+<span onclick="rate(3)">⭐</span>
+<span onclick="rate(4)">⭐</span>
+<span onclick="rate(5)">⭐</span><br><br>
+<button onclick="submitRating()">Submit Rating</button>
+</div>
+
+</div>
+
+<script>
+function login(){
+  if(user.value==="admin" && pass.value==="bookingtiket"){
+    loginPage.classList.add("hidden");
+    homePage.classList.remove("hidden");
+  }else{
+    alert("Login gagal!");
+  }
+}
+function logout(){
+  homePage.classList.add("hidden");
+  loginPage.classList.remove("hidden");
+}
+function sembalun(){
+  if(confirm("RINJANI VIA SEMBALUN\nEstimasi: 3–4 hari\nHarga: Rp150.000\n\nBooking sekarang?")){
+    booking();
+  }
+}
+function torean(){
+  if(confirm("RINJANI VIA TOREAN\nEstimasi: 2–3 hari\nHarga: Rp130.000\n\nBooking sekarang?")){
+    booking();
+  }
+}
+function booking(){
+  let nama=prompt("Nama Lengkap (Leader):");
+  let jml=prompt("Jumlah Rombongan:");
+  let tgl=prompt("Tanggal Pendakian:");
+  if(nama && jml && tgl){
+    alert(
+      "BOOKING BERHASIL!\n\n" +
+      "Silakan SCREENSHOT bukti ini\n" +
+      "Kirim ke: 0857-0882-9924\n\n" +
+      "Nama Leader: "+nama+"\n" +
+      "Sertakan bukti screenshot"
+    );
+    alert("Terima kasih 🙏");
+  }
+}
+let r=0;
+function rate(n){ r=n; }
+function submitRating(){
+  if(r===0) alert("Pilih rating dulu!");
+  else alert("Terima kasih atas rating Anda ⭐");
+}
+</script>
+
+</body>
+</html>
